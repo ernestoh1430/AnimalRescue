@@ -15,6 +15,9 @@ public class AnimalRescueCode
 	 //Getting the total Amount of Animals currently in the shelter
 	 int numberOfAnimals = getValidNumberOfAnimals(Input);
 	Input.nextLine();
+	
+	AnimalRescue rescue = new AnimalRescue("Animal Shelter", numberOfAnimals);
+	
 		}//End Of Main
  public static void displayProgramOverview()
  {
@@ -89,6 +92,13 @@ class AnimalRescue
 	private String rescueName;
 	private animal[] animals;
 	private int numberOfAnimals;
+	
+public AnimalRescue(String rescueName, int maxNumberOfAnimals)
+{
+	this.rescueName = rescueName;
+	animals = new animal[maxNumberOfAnimals];
+	numberOfAnimals = 0;
+}//End of AnimalRescue constructer
 	
 public String getAnimalRescueName()
 {
