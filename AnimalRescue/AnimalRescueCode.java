@@ -248,8 +248,39 @@ public void displayAllAnimals()
     for (int i = 0; i < numberOfAnimals; i++)
     {
         animals[i].displayAnimalDetails();
-    }
-}
+    }//End of for
+}//End of DisplauAllAnimals
+
+public double calculateTotalWeeklyFood()
+{
+	double totalWeeklyFood = 0;
+	
+	for (int i = 0; i < numberOfAnimals; i++)
+	{
+		totalWeeklyFood = totalWeeklyFood + animals[i].getWeeklyFood();
+	}//End of For
+	return totalWeeklyFood;
+}//End of calculateTtotalWeeklyFood
+
+public double calculateAverageDailyFood()
+{
+	double totalDailyFood = 0;
+	for (int i = 0; i < numberOfAnimals; i++)
+	{
+		totalDailyFood = totalDailyFood + animals[i].getDailyFood();
+	}//End of For
+	return totalDailyFood;
+}//End of CalculateAverageDailyFood
+
+public void displayAnimalsAboveAverage()
+{
+	double averageDailyFood = calculateAverageDailyFood();
+	System.out.println("\nThe average daily Food amount is: " + averageDailyFood);
+	for (int i = 0; i < numberOfAnimals; i++)
+	{
+System.out.println(animals[i].getName() + ", eats equal to or above the daily average of food. ");
+	}//End of For
+}//End of displayAniamslAboveAverage
 
 }//End of animal Rescue class
 
