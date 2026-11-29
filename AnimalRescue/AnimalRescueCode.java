@@ -1,35 +1,67 @@
 import java.util.Scanner;
 import java.io.File;
+import java.io.FileNotFoundException;
 /**
  * 
  */
 public class AnimalRescueCode
 {
  public static void main(String[] args)
-	{
-	 
-	 
-	 
-	 
-	 
-	 
-	 
-	 
-	 
-	 
-	 
-	 //Input the Scanner Class
-	 Scanner Input = new Scanner(System.in);
-	 
-	 //Calling method displayProgramOverview
+	{//Input the Scanner Class
 	 displayProgramOverview();
-	 //Getting the total Amount of Animals currently in the shelter
+	 Scanner Input = new Scanner(System.in);
 	 int numberOfAnimals = getValidNumberOfAnimals(Input);
-	Input.nextLine();
-	
-	
-	
+	 Input.nextLine();
+	 
+
+	 String fileName = "rescue2.txt";
+
+	 try
+	 {
+	     System.out.println("\nReading file: " + fileName);
+
+	     AnimalRescue rescue = new AnimalRescue("Second Chance Rescue", numberOfAnimals);
+
+	     animalRescueSetUp(fileName, rescue);
+
+	     rescue.displayAllAnimals();
+
+	     System.out.println("\nTotal Weekly Food: " + rescue.calculateTotalWeeklyFood());
+
+	     System.out.println("\nAverage Daily Food: " + rescue.calculateAverageDailyFood());
+
+	     rescue.displayAnimalsAboveAverage();
+
+	 }
+	 catch (FileNotFoundException exception)
+	 {
+	     System.out.println("Error: Unable to find file " + fileName);
+	 }
+
+	 System.out.println("\nEnd of program");
 		}//End Of Main
+ public static void animalRescueSetUp(String fileName, AnimalRescue newRescue) throws FileNotFoundException
+ {
+     File inputFile = new File(fileName);
+     Scanner fileScanner = new Scanner(inputFile);
+
+     while (fileScanner.hasNext())
+     {
+         String name = fileScanner.next();
+         String species = fileScanner.next();
+         double weight = fileScanner.nextDouble();
+         double dailyFood = fileScanner.nextDouble();
+
+         double weeklyFood = dailyFood * 7;
+
+         animal animal = new animal(name, weeklyFood, weight, dailyFood, species);
+
+         newRescue.addAnimal(animal);
+     }
+
+     fileScanner.close();
+ }
+ 
  
  public static void displayProgramOverview()
  {
