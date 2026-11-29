@@ -15,10 +15,15 @@ public class AnimalRescueCode
 	 //Getting the total Amount of Animals currently in the shelter
 	 int numberOfAnimals = getValidNumberOfAnimals(Input);
 	Input.nextLine();
-	
 	AnimalRescue rescue = new AnimalRescue("Animal Shelter", numberOfAnimals);
+	for (int i = 0; i < numberOfAnimals; i++)
+	{
+		System.out.println(" Whats the name of the Animal " + (i+1) + ":");
+		String name = Input.nextLine();
+	}//End of For
 	
 		}//End Of Main
+ 
  public static void displayProgramOverview()
  {
 	 System.out.println("This program is being created for an Animal Rescue center who wants to store animal data on all the animals they have.\n"
@@ -43,6 +48,8 @@ public class AnimalRescueCode
 	 return numberOfAnimals;
  	}//End of getValidNumberOfAnimals
 
+ 
+ 
 }//End Of Main Class
 
 
