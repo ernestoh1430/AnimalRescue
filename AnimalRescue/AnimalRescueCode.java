@@ -1,5 +1,5 @@
 import java.util.Scanner;
-
+import java.io.File;
 /**
  * 
  */
@@ -7,6 +7,17 @@ public class AnimalRescueCode
 {
  public static void main(String[] args)
 	{
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 
 	 //Input the Scanner Class
 	 Scanner Input = new Scanner(System.in);
 	 
@@ -15,12 +26,8 @@ public class AnimalRescueCode
 	 //Getting the total Amount of Animals currently in the shelter
 	 int numberOfAnimals = getValidNumberOfAnimals(Input);
 	Input.nextLine();
-	AnimalRescue rescue = new AnimalRescue("Animal Shelter", numberOfAnimals);
-	for (int i = 0; i < numberOfAnimals; i++)
-	{
-		System.out.println(" Whats the name of the Animal " + (i+1) + ":");
-		String name = Input.nextLine();
-	}//End of For
+	
+	
 	
 		}//End Of Main
  
@@ -59,8 +66,9 @@ class animal
 	private  double weight;
 	private double dailyFood;
 	private double weeklyFood;
+	private String species;
 	
-	public animal(String name, double weight, double dailyFood, double weeklyFood)
+	public animal(String name, double weight, double dailyFood, double weeklyFood, String species)
 	{
 		this.name = name;
 		this.weight = weight;
@@ -81,14 +89,22 @@ class animal
 			return dailyFood;
 		}//End of getDailyFood
 	public double getWeeklyFood()
-	{
+		{
 		return weeklyFood;
-	}//End of get Weekly food
+		}//End of get Weekly food
+	public String getSpecies()
+	{
+		return species;
+	}//End of GetSpecies
 	
 	public void displayAnimalDetails()
 	{
 		
-	System.out.println(" Name: " +name + " Weight: " +weight + " Daily Food: " + dailyFood + " Weekly Food: " + weeklyFood);
+	System.out.println("Name: " + name);
+	System.out.println("Species: " + species);
+	System.out.println("Weight: "+ weight);
+	System.out.println("Daily Food: " + dailyFood);
+	System.out.println("Weekly Food: " + weeklyFood);
 	}//End of display animal Details
 	
 }//End of animal Class
@@ -117,7 +133,7 @@ public int getNumberOfAnimals()
 	return numberOfAnimals;
 }//End of getnumberofanimals
 	
-public void addAniaml(animal newAnimal)
+public void addAnimal(animal newAnimal)
 {
 	if (numberOfAnimals < animals.length)
 	{
