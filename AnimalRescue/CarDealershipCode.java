@@ -82,7 +82,7 @@ class Car
 	{
 		
 		return model;
-	}//
+	}//end of get model
 	
 	public double getPrice()
 	{

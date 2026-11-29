@@ -174,3 +174,83 @@ public class AnimalRescueCode
  
  
 }//End Of Public Class
+
+
+class animal
+{
+	private  String name;
+	private  double weight;
+	private double dailyFood;
+	private double weeklyFood;
+	
+	public animal(String name, double weight, double dailyFood, double weeklyFood)
+	{
+		this.name = name;
+		this.weight = weight;
+		this.dailyFood = dailyFood;
+		this.weeklyFood = weeklyFood;
+	}//End of public animal
+	
+	public String getName()
+		{
+			return name;
+		}//End of Get name
+	public double getWeight()
+		{
+			return weight;
+		}//End of get weight
+	public double getDailyFood()
+		{
+			return dailyFood;
+		}//End of getDailyFood
+	public double getWeeklyFood()
+	{
+		return weeklyFood;
+	}//End of get Weekly food
+	
+	public void displayAnimalDetails()
+	{
+		
+	System.out.println(" Name: " +name + " Weight: " +weight + " Daily Food: " + dailyFood + " Weekly Food: " + weeklyFood);
+	}//End of display animal Details
+	
+}//End of animal Class
+
+class AnimalRescue
+{
+	
+	private String rescueName;
+	private animal[] animals;
+	private int numberOfAnimals;
+	
+public String getAnimalRescueName()
+{
+	return rescueName;
+}//End of getanimalrescuename
+
+public int getNumberOfAnimals()
+{
+	return numberOfAnimals;
+}//End of getnumberofanimals
+	
+public void addAniaml(animal newAnimal)
+{
+	if (numberOfAnimals < animals.length)
+	{
+		
+	animals[numberOfAnimals] = newAnimal;
+	numberOfAnimals++;
+	}//End of If
+}//End of addAnimal
+
+public void displayAllAnimals()
+{
+    for (int i = 0; i < numberOfAnimals; i++)
+    {
+        animals[i].displayAnimalDetails();
+    }
+}
+
+}//End of animal Rescue class
+
+
