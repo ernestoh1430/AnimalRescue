@@ -173,6 +173,10 @@ public void addAnimal(animal newAnimal)
 	animals[numberOfAnimals] = newAnimal;
 	numberOfAnimals++;
 	}//End of If
+	else
+	{
+		System.out.println(rescueName + " is full, Sorry, Cannot add: " + newAnimal.getName());
+	}//End of Else
 }//End of addAnimal
 
 public void displayAllAnimals()
